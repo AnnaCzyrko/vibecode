@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { Todo } from '../types/todo';
 import { loadTodos, saveTodos } from '../utils/todoStorage';
+import { useAutosave } from './useAutosave';
+import type { SaveStatus } from './useAutosave';
 
-export type SaveStatus = 'idle' | 'saved' | 'error';
+export type { SaveStatus } from './useAutosave';
 
 function createId(): string {
   return typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -22,12 +24,7 @@ export interface UseTodosResult {
 
 export function useTodos(): UseTodosResult {
   const [todos, setTodos] = useState<Todo[]>(() => loadTodos());
-  const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
-
-  useEffect(() => {
-    const success = saveTodos(todos);
-    setSaveStatus(success ? 'saved' : 'error');
-  }, [todos]);
+  const saveStatus = useAutosave(todos, saveTodos);
 
   const addTodo = useCallback((title: string) => {
     const trimmed = title.trim();
