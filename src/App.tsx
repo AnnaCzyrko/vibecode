@@ -4,7 +4,7 @@ import { useTodos } from './hooks/useTodos';
 import { TodoForm } from './components/TodoForm';
 import { TodoList } from './components/TodoList';
 import { TodoFilters } from './components/TodoFilters';
-import './App.css';
+import './app.css';
 
 function App() {
   const { todos, saveStatus, addTodo, toggleTodo, deleteTodo, editTodo, clearCompleted } =
